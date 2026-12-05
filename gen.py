@@ -143,7 +143,7 @@ def card(d, story, x, y, w, h, hero=False):
     block(d, x + 9, hy + 2, deck, F(SANS, 11.8 if hero else 10.4), w - 18, (52, 60, 54), 1.08, 6)
 
 # terrace steps: each row shifted right and shaded like fern terraces
-d.rectangle([0, 58, 712, 566], fill=(233, 238, 214))
+d.rectangle([0, 58, 712, 566], fill=FERN2)
 for i, (ry, rh) in enumerate([(62, 192), (262, 148), (418, 148)]):
     d.rectangle([0, ry + rh - 8, 712 - i * 26, ry + rh], fill=MOSS if i < 2 else FERN2)
 for i, s in enumerate(MAIN[:3]):
@@ -184,33 +184,33 @@ ALSO = [
  (40, "M5.3 quake 12:47 UTC, 113km NW of Lata, Solomon Islands, 10km deep — USGS"),
  (41, "Baroda 167/3 chase 162, beat Vidarbha by 7 wickets; final vs Andhra Sun"),
 ]
-d.rectangle([712, 58, W, 864], fill=FERN)
-text(d, 728, 66, "ALSO TODAY", F(BOLD, 22), GOLD)
-text(d, 728, 92, "Stories 14-41 · all Friday 4 Dec", F(SANS, 12), CREAM)
+d.rectangle([712, 58, W, 864], fill=(238, 228, 196))
+text(d, 728, 66, "ALSO TODAY", F(BOLD, 22), FERN)
+text(d, 728, 92, "Stories 14-41 · all Friday 4 Dec", F(SANS, 12), GREY)
 ay = 116
 for n, s in ALSO:
     d.ellipse([726, ay + 1, 746, ay + 21], fill=TERRA if n % 2 else MOSS)
     text(d, 736, ay + 3, str(n), F(BOLD, 10.5), CREAM, "ma")
-    block(d, 752, ay, s, F(SANS, 11.3), 256, CREAM, 1.1, 2)
+    block(d, 752, ay, s, F(SANS, 11.3), 256, INK, 1.1, 2)
     ay += 26.6
 
 # ---- timeline strip, middle ------------------------------------------------
-d.rectangle([0, 566, 712, 646], fill=SAND)
-text(d, 14, 570, "TIMELINE — TRUE DAYS, NOT ALL FRIDAY", F(BOLD, 14), FERN)
-d.line([24, 606, 688, 606], fill=FERN2, width=3)
+d.rectangle([0, 566, 712, 646], fill=(122, 52, 34))
+text(d, 14, 570, "TIMELINE — TRUE DAYS, NOT ALL FRIDAY", F(BOLD, 14), CREAM)
+d.line([24, 606, 688, 606], fill=GOLD, width=3)
 TL = [("THU NIGHT", "Sarov blast;\ndisclosed Fri"), ("THU", "22,500 Gaza\ntents figure"),
       ("THU", "Houthi debris\nhurt 4"), ("FRI", "Hormuz 3 tankers\nCLAIM"),
       ("FRI", "US payrolls\n-6,000"), ("FRI", "RBI rate\n6.00%")]
 for i, (when, what) in enumerate(TL):
     tx = 58 + i * 118
     d.ellipse([tx - 7, 599, tx + 7, 613], fill=TERRA if when == "FRI" else GREY)
-    text(d, tx, 586, when, F(BOLD, 11), RED if when == "FRI" else GREY, "ma")
+    text(d, tx, 586, when, F(BOLD, 11), GOLD if when == "FRI" else (220, 200, 180), "ma")
     for j, ln in enumerate(what.split("\n")):
-        text(d, tx, 616 + j * 12, ln, F(SANS, 10.5), INK, "ma")
+        text(d, tx, 616 + j * 12, ln, F(SANS, 10.5), CREAM, "ma")
 
 # ---- world map, left --------------------------------------------------------
-d.rectangle([0, 646, 356, 864], fill=(205, 226, 232))
-text(d, 14, 652, "WHERE IT HAPPENED", F(BOLD, 15), FERN)
+d.rectangle([0, 646, 356, 864], fill=(30, 58, 84))
+text(d, 14, 652, "WHERE IT HAPPENED", F(BOLD, 15), CREAM)
 LAND = [[(28,700),(92,682),(128,706),(112,742),(76,764),(58,800),(44,836),(30,786),(22,736)],
         [(118,776),(150,782),(142,826),(122,850),(112,812)],
         [(168,700),(214,688),(238,706),(226,738),(196,752),(172,734)],
@@ -218,16 +218,16 @@ LAND = [[(28,700),(92,682),(128,706),(112,742),(76,764),(58,800),(44,836),(30,78
         [(238,690),(322,678),(340,706),(306,736),(262,730),(240,714)],
         [(272,756),(322,762),(330,792),(292,806),(268,786)],
         [(306,822),(338,826),(332,848),(308,844)]]
-for poly in LAND: d.polygon(poly, fill=MOSS, outline=FERN2)
+for poly in LAND: d.polygon(poly, fill=SAND, outline=GOLD)
 PINS = {1:(322,792),2:(252,700),3:(224,706),4:(238,736),5:(262,742),6:(206,694),7:(70,722),
         8:(282,748),9:(96,752),10:(52,736),11:(318,722),12:(306,706),13:(248,756)}
 for n, (px, py) in PINS.items():
     d.ellipse([px-10, py-10, px+10, py+10], fill=TERRA, outline=PAPER, width=2)
     text(d, px, py-7, str(n), F(BOLD, 11), CREAM, "ma")
-text(d, 14, 842, "Pins 1-13 = main stories above", F(SANS, 11), FERN)
+text(d, 14, 842, "Pins 1-13 = main stories above", F(SANS, 11), CREAM)
 
 # ---- DATE CHECK box ----------------------------------------------------------
-d.rectangle([356, 646, 712, 864], fill=(255, 243, 214))
+d.rectangle([356, 646, 712, 864], fill=(44, 66, 58))
 d.rectangle([356, 646, 712, 680], fill=GOLD)
 text(d, 370, 652, "DATE CHECK — NOT FRIDAY NEWS", F(BOLD, 17), FERN)
 DC = ["Kept out of Friday's count, true days shown:",
@@ -240,7 +240,7 @@ DC = ["Kept out of Friday's count, true days shown:",
       "• Gaza 22,500 tents figure Thu; child Wed",
       "Above: dated Fri, or labelled Thu/Wed."]
 for i, ln in enumerate(DC):
-    text(d, 370, 688 + i * 19, ln, F(BOLD if i in (0, 8) else SANS, 12.8), FERN if i in (0, 8) else INK)
+    text(d, 370, 688 + i * 19, ln, F(BOLD if i in (0, 8) else SANS, 12.8), GOLD if i in (0, 8) else CREAM)
 
 # ---- masthead, bottom --------------------------------------------------------
 d.rectangle([0, 864, W, H], fill=FERN)
